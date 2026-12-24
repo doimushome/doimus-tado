@@ -1,0 +1,30 @@
+# gitleaks configuration — see https://github.com/gitleaks/gitleaks
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Dependencies are not first-party source"
+paths = [
+  '''node_modules''',
+]
+
+# Two things in this repo could look like a credential to the generic key
+# detector, and neither is one:
+#
+#   * auth.js carries tado's public OAuth client id
+#     (1bb50063-6b0c-4d11-bd99-387f4a91cc46) for the device-authorization grant.
+#     It is a published constant of tado's own web clients, it has no client
+#     secret alongside it, and the allowlist matches that exact id only.
+#   * the tests carry synthetic token strings ("refresh-signin",
+#     "access-signin") that never existed at tado.
+#
+# Today's default rules match neither, so this is a narrow guard (that exact
+# client id, or a file under test/) rather than a blanket waiver: a real
+# credential anywhere else in the repo is still reported.
+[[rules]]
+id = "generic-api-key"
+  [rules.allowlist]
+    description = "Test fixtures carry synthetic tokens; auth.js carries tado's public OAuth client id (not a secret)"
+    regexTarget = "line"
+    regexes = ['''1bb50063-6b0c-4d11-bd99-387f4a91cc46''']
+    paths = ['''^test/''']

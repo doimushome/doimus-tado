@@ -1,0 +1,37 @@
+{
+  "name": "doimus-tado",
+  "version": "1.0.0",
+  "description": "Doimus plugin for tado smart thermostats and hot water, through the tado cloud API",
+  "license": "MIT",
+  "author": "Matteo Crippa",
+  "main": "index.js",
+  "doimus": {
+    "type": "native",
+    "test_action": "testConfig",
+    "actions": [
+      {
+        "name": "tado.refresh",
+        "label": "Refresh from tado",
+        "scope": "device"
+      }
+    ]
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  },
+  "keywords": [
+    "doimus",
+    "tado",
+    "thermostat",
+    "hot-water",
+    "heating",
+    "cloud"
+  ],
+  "dependencies": {},
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/doimushome/doimus-tado.git"
+  },
+  "bugs": "https://github.com/doimushome/doimus-tado/issues",
+  "homepage": "https://github.com/doimushome/doimus-tado#readme"
+}

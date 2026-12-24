@@ -1,0 +1,44 @@
+{
+  "schema": {
+    "type": "object",
+    "properties": {
+      "signIn": {
+        "type": "web_login",
+        "title": "Sign in with tado",
+        "description": "Tap Sign in with tado, then open the address the hub shows and confirm the code tado gives you. tado asks for your own account on its own page — this plugin never sees or stores your password, and no password is kept in this config. The hub keeps only the session token tado hands back, in its data directory, and renews it on its own.",
+        "buttonLabel": "Sign in with tado",
+        "doneLabel": "Signed in",
+        "action": "tado.login",
+        "statusAction": "tado.status",
+        "submitLabel": "Sign in",
+        "helpUrl": "https://support.tado.com/en/articles/8565472-how-do-i-authenticate-to-access-the-rest-api",
+        "fields": [
+          {
+            "name": "email",
+            "label": "tado account e-mail (optional)",
+            "type": "text",
+            "placeholder": "you@example.com",
+            "autocomplete": "username"
+          }
+        ]
+      },
+      "poll_seconds": {
+        "type": "integer",
+        "title": "Poll interval (seconds)",
+        "default": 60,
+        "minimum": 15,
+        "maximum": 600,
+        "advanced": true,
+        "description": "How often the hub reads the zone states from tado. tado rate-limits its cloud, so values under 15 seconds are not accepted."
+      },
+      "hide_hot_water": {
+        "type": "boolean",
+        "title": "Hide hot-water zones",
+        "default": false,
+        "advanced": true,
+        "description": "Leave hot water out of the app and show only the heating zones."
+      }
+    },
+    "required": []
+  }
+}

@@ -1,0 +1,62 @@
+doimus-tado
+Copyright 2024-2026 Matteo Crippa
+
+This plugin is an independent, clean-room reimplementation of a tado cloud
+integration for the Doimus hub. No source code from homebridge-tado — or from
+any other tado client — is included in this repository. The protocol (OAuth
+device-authorization flow, /api/v2 endpoints, zone state fields, overlay
+payload) was read from the upstream project and from tado's public API
+documentation, and implemented independently against it. See "Credits" in
+README.md.
+
+--------------------------------------------------------------------------------
+
+homebridge-plugins/homebridge-tado
+https://github.com/homebridge-plugins/homebridge-tado
+Licence: MIT
+Copyright (c) 2018+ SeydX, 2025+ smart7324
+Author: originally created by SeydX (https://github.com/SeydX/);
+maintained by smart7324 (https://github.com/smart7324/)
+
+Statement of changes
+  Nothing was ported. The HomeKit accessory layer that homebridge-tado builds on
+  Homebridge does not exist here: this plugin is written against the Doimus
+  native plugin API (devices, capability allowlists, `metadata.ui` descriptors,
+  `onCommand`/`onAction`), which is a different device model. The sign-in flow,
+  the API client, the zone mapping and the device registration were written from
+  scratch for that model. The two implementations differ in behaviour as well:
+  this plugin discovers every zone of every home on its own, registers hot-water
+  zones as water heaters, publishes the radiator's heating power, stores the
+  session under the hub's data directory and exposes a one-step browser sign-in.
+
+  The only thing carried over is tado's public OAuth client id, which is a
+  published constant of tado's own web clients (it has no client secret and is
+  not a per-deployment credential).
+
+Trademarks
+  tado is a trademark of tado GmbH. This plugin is not affiliated with, or
+  endorsed by, tado GmbH.
+
+--------------------------------------------------------------------------------
+
+MIT License (the upstream licence, verbatim)
+
+Copyright (c) 2018+ SeydX, 2025+ smart7324
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
