@@ -31,10 +31,6 @@ function number(value) {
   return typeof value === "number" && Number.isFinite(value) ? value : null;
 }
 
-function clamp(value, min, max) {
-  return Math.min(max, Math.max(min, value));
-}
-
 function zoneTypeOf(zone) {
   const type = String((zone && zone.type) || "").toUpperCase();
   return SUPPORTED_ZONE_TYPES.includes(type) ? type : null;
@@ -312,7 +308,7 @@ function commandFor({ zoneType, key, value, bounds, current, flags }) {
   if (key === "target_temp") {
     const requested = typeof value === "number" ? value : Number(value);
     if (!Number.isFinite(requested)) return null;
-    const target = round2(clamp(requested, limits.min, limits.max));
+    const target = round2(Math.min(limits.max, Math.max(limits.min, requested)));
     const optimistic = { target_temp: target };
     if (hotWater) optimistic.on = true;
     else optimistic.heating_mode = 1;
@@ -333,30 +329,18 @@ function commandFor({ zoneType, key, value, bounds, current, flags }) {
 }
 
 module.exports = {
-  ZONE_HEATING,
   ZONE_HOT_WATER,
-  SUPPORTED_ZONE_TYPES,
-  POWER_KEY,
-  DEFAULT_BOUNDS,
-  round2,
-  clamp,
   zoneTypeOf,
   deviceId,
   deviceName,
   deviceTypeFor,
   boundsFor,
-  settingOf,
-  zoneTemperature,
-  zoneHumidity,
-  heatingPower,
   targetTemperature,
   isOn,
-  isOnline,
   flagsFor,
   zoneStateToState,
   capabilitiesFor,
   descriptorFor,
   registration,
-  overlayPayload,
   commandFor,
 };

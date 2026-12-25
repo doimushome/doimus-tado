@@ -225,12 +225,17 @@ async function boundsFor(state, entry) {
   return bounds;
 }
 
+// The homes block of /api/v2/me, tolerating an answer that carries none.
+function homesOf(me) {
+  return me && Array.isArray(me.homes) ? me.homes : [];
+}
+
 // Read the account's homes and their zones, and rebuild the device map. Pruning
 // happens in the same replacement, so a removed zone cannot leave a stale entry
 // behind.
 async function discover(state) {
   const me = await state.client.getMe();
-  const homes = me && Array.isArray(me.homes) ? me.homes : [];
+  const homes = homesOf(me);
   const previous = state.devices;
   const devices = new Map();
 
@@ -241,21 +246,19 @@ async function discover(state) {
       if (!zoneType) continue; // AIR_CONDITIONING zones are not covered by this plugin yet.
       if (zoneType === mapping.ZONE_HOT_WATER && state.config.hide_hot_water) continue;
       const deviceId = mapping.deviceId(home.id, zone.id);
-      const prior = previous.get(deviceId);
+      const prior = previous.get(deviceId) || {};
       devices.set(deviceId, {
         deviceId,
         homeId: home.id,
-        homeName: home.name || "",
         zoneId: zone.id,
-        zoneName: zone.name || `Zone ${zone.id}`,
         name: mapping.deviceName(home, zone, homes.length),
         zoneType,
-        capabilities: prior ? prior.capabilities : null,
-        bounds: prior ? prior.bounds : null,
-        signature: prior ? prior.signature : null,
-        registered: prior ? prior.registered : false,
-        state: prior ? prior.state : null,
-        flags: prior ? prior.flags : null,
+        capabilities: prior.capabilities ?? null,
+        bounds: prior.bounds ?? null,
+        signature: prior.signature ?? null,
+        registered: prior.registered ?? false,
+        state: prior.state ?? null,
+        flags: prior.flags ?? null,
       });
     }
   }
@@ -490,7 +493,7 @@ async function testConfig(api) {
 
   try {
     const me = await client.getMe();
-    const homes = (me && Array.isArray(me.homes) ? me.homes : []).slice();
+    const homes = homesOf(me).slice();
     let zones = 0;
     for (const home of homes) {
       const list = await client.getZones(home.id);

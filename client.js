@@ -185,7 +185,6 @@ function createClient({ http, session, log, now, timeoutMs }) {
 
   return {
     hasSession,
-    ensureToken,
     getMe,
     getZones,
     getZoneStates,
@@ -195,4 +194,4 @@ function createClient({ http, session, log, now, timeoutMs }) {
   };
 }
 
-module.exports = { createClient, apiBase, ApiError, EXPIRY_MARGIN_SECONDS };
+module.exports = { createClient };
