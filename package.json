@@ -1,6 +1,6 @@
 {
   "name": "doimus-tado",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Doimus plugin for tado smart thermostats and hot water, through the tado cloud API",
   "license": "MIT",
   "author": "Matteo Crippa",
